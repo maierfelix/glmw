@@ -1488,23 +1488,15 @@ export float *mat4(str)(float *a) {
  * @returns {Number} Frobenius norm
  */
 export float mat4(frob)(float *a) {
-  return(sqrt(
-    powf(a[0], 2) + 
-    powf(a[1], 2) + 
-    powf(a[2], 2) + 
-    powf(a[3], 2) + 
-    powf(a[4], 2) + 
-    powf(a[5], 2) + 
-    powf(a[6], 2) + 
-    powf(a[7], 2) + 
-    powf(a[8], 2) + 
-    powf(a[9], 2) + 
-    powf(a[10], 2) + 
-    powf(a[11], 2) + 
-    powf(a[12], 2) + 
-    powf(a[13], 2) + 
-    powf(a[14], 2) + 
-    powf(a[15], 2) ));
+  float a0 = a[0], a1 = a[1], a2 = a[2], a3 = a[3];
+  float a4 = a[4], a5 = a[5], a6 = a[6], a7 = a[7];
+  float a8 = a[8], a9 = a[9], a10 = a[10], a11 = a[11];
+  float a12 = a[12], a13 = a[13], a14 = a[14], a15 = a[15];
+  return sqrtf(
+    a0 * a0 + a1 * a1 + a2 * a2 + a3 * a3 +
+    a4 * a4 + a5 * a5 + a6 * a6 + a7 * a7 +
+    a8 * a8 + a9 * a9 + a10 * a10 + a11 * a11 +
+    a12 * a12 + a13 * a13 + a14 * a14 + a15 * a15);
 };
 
 /**
